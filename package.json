@@ -1,1 +1,1 @@
-{"name":"vyntra-studio","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"vite --host 0.0.0.0","build":"vite build","preview":"vite preview --host 0.0.0.0"},"dependencies":{"vite":"*","lucide":"*","lucide-static":"*"},"devDependencies":{}}
+{"name":"vyntra-studio","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"vite --host 0.0.0.0","build":"vite build","preview":"vite preview --host 0.0.0.0"},"dependencies":{"fflate":"^0.8.4","lucide":"*","lucide-static":"*","vite":"*"}}
