@@ -1,0 +1,94 @@
+/* Viewport-fit layout: keep every editor region inside the available screen. */
+:root { color-scheme: dark; }
+html, body { width: 100%; height: 100%; }
+body { min-width: 0; min-height: 0; overflow: hidden; }
+#app { width: 100%; height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+.topbar { min-width: 0; }
+.layout {
+  width: 100%;
+  height: calc(100vh - 58px);
+  height: calc(100dvh - 58px);
+  min-height: 0;
+  grid-template-columns: 68px 240px minmax(0, 1fr) 240px;
+}
+.library, .inspector, .workspace { min-width: 0; min-height: 0; }
+.workspace { overflow: hidden; }
+.stage-wrap { min-height: 0; overflow: hidden; padding-bottom: 0; }
+.stage { min-width: 0; min-height: 0; }
+.timeline { height: clamp(150px, 30dvh, 267px); min-height: 0; }
+.timeline-body, .tracks-scroll { min-height: 0; }
+
+@media (max-width: 1180px) {
+  .layout { grid-template-columns: 58px 205px minmax(0, 1fr) 205px; }
+  .rail-item { width: 46px; }
+  .panel-heading { padding-left: 14px; padding-right: 14px; }
+}
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 58px 190px minmax(0, 1fr); }
+  .inspector { display: none; }
+  .topbar { padding-left: 14px; padding-right: 14px; gap: 18px; }
+  .brand { width: auto; }
+  .project input { width: clamp(110px, 20vw, 200px); }
+  .stage-wrap { padding-left: 14px; padding-right: 14px; }
+  .track-tools { width: 100px; }
+}
+@media (max-width: 680px) {
+  .layout { grid-template-columns: 50px minmax(0, 1fr); }
+  .library { display: none; }
+  .rail { padding-left: 3px; padding-right: 3px; }
+  .rail-item { width: 44px; height: 48px; font-size: 9px; }
+  .topbar { height: 50px; padding: 0 10px; gap: 12px; }
+  .layout { height: calc(100vh - 50px); height: calc(100dvh - 50px); }
+  .brand { font-size: 14px; gap: 6px; }
+  .brand-mark { width: 23px; height: 23px; }
+  .project { min-width: 0; gap: 7px; }
+  .project input { width: min(34vw, 170px); font-size: 11px; }
+  .saved, .top-actions .help, #undo, #redo { display: none; }
+  .top-actions { gap: 5px; }
+  .export { padding: 8px 10px; }
+  .canvas-head { height: 40px; padding: 0 10px; }
+  .breadcrumbs { max-width: 46%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .tool-chip { padding: 5px; }
+  .tool-chip span { display: none; }
+  .stage-wrap { padding: 8px 8px 0; }
+  .transport { padding: 0 8px; gap: 4px; }
+  .transport-center { position: static; transform: none; margin-left: auto; }
+  .transport-right { margin-left: 0; }
+  .time-display { margin-left: 2px; font-size: 10px; }
+  .track-tools { width: 75px; }
+  .track-name { padding: 0 5px; gap: 4px; }
+  .track-name button { display: none; }
+  .timeline-top { padding: 0 8px; }
+  .timeline-zoom { gap: 4px; }
+}
+@media (max-height: 740px) {
+  .timeline { height: clamp(135px, 31dvh, 225px); }
+  .stage-wrap { padding-top: 8px; }
+  .panel-heading { padding-top: 14px; }
+  .empty-assets { min-height: 160px; }
+}
+@media (max-height: 520px) {
+  .topbar { height: 44px; }
+  .layout { height: calc(100vh - 44px); height: calc(100dvh - 44px); }
+  .canvas-head { height: 34px; }
+  .transport { height: 34px; }
+  .timeline { height: clamp(100px, 29dvh, 150px); }
+  .timeline-top { height: 30px; }
+  .ruler-spacer, .ruler { height: 20px; }
+  .video-lane { height: 42px; }
+  .video-lane .clip { height: 32px; top: 4px; }
+  .audio-track, .audio-lane, .timeline-footer { display: none; }
+  .stage-wrap { padding-top: 4px; }
+  .welcome-play { width: 34px; height: 34px; margin-bottom: 6px; }
+  .welcome h2 { font-size: 17px; margin-bottom: 5px; }
+  .welcome p, .welcome > span { display: none; }
+  .welcome button { padding: 6px 10px; }
+}
+@media (max-height: 360px) {
+  .timeline { height: 86px; }
+  .timeline-label .icon-btn, .timeline-zoom > svg:last-of-type { display: none; }
+  .video-lane { height: 34px; }
+  .video-lane .clip { height: 25px; }
+  .stage-label { top: 4px; left: 5px; }
+  .stage-counter { top: 4px; right: 5px; }
+}

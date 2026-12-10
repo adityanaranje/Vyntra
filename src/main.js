@@ -1,4 +1,5 @@
 import './style.css'
+import './responsive.css'
 
 const icon=(name,size=18)=>`<i data-lucide="${name}" style="width:${size}px;height:${size}px"></i>`;
 document.querySelector('#app').innerHTML=`<header class="topbar"><a class="brand"><span class="brand-mark">V</span><span>vyntra<span class="muted"> studio</span></span></a><div class="project"><span class="dot"></span><input value="Summer memories — edit" aria-label="Project name"><span class="saved">All changes saved</span></div><div class="top-actions"><button class="icon-btn" title="Undo" id="undo">${icon('undo-2')}</button><button class="icon-btn" title="Redo" id="redo">${icon('redo-2')}</button><button class="help">${icon('circle-help')}<span>Help</span></button><button class="export" id="export">${icon('download')} Export</button></div></header>
